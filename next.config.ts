@@ -1,7 +1,22 @@
-import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
+const nextConfig = {
+
+ async rewrites() {
+
+  return [
+
+   {
+
+    source: "/api/:path*",
+
+    destination: "http://13.204.65.74:8000/api/:path*"
+
+   }
+
+  ];
+
+ }
+
 };
 
-export default nextConfig;
+module.exports = nextConfig;
